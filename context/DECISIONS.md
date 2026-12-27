@@ -127,7 +127,7 @@
 - **Model**: Use `voyage-3-lite` initially (matches current), upgrade to `voyage-4` or `voyage-4-lite` when GA.
 **Key Technical Details**:
 - Index definition: `{ type: "autoEmbed", path: "searchText", model: "voyage-3-lite" }` inside a `vectorSearch` type index
-- Query syntax changes: `$vectorSearch` takes `query: "text string"` instead of `queryVector: [numbers]`
+- Query syntax changes: `$vectorSearch` takes `query: { text: "text string" }` instead of `queryVector: [numbers]`
 - No VOYAGE_API_KEY needed in app code — key configured in MongoDB Atlas/mongot
 - Embeddings auto-regenerate on document update
 - Supports filter fields alongside autoEmbed fields

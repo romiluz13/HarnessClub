@@ -101,7 +101,7 @@ function buildRankFusionPipeline(
         $vectorSearch: {
           index: vectorIndex,
           path: "searchText",
-          queryString: query,
+          query: { text: query },
           numCandidates: limit * 10,
           limit: limit * 2,
           filter: vectorFilter,
