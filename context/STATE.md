@@ -2,6 +2,12 @@
 
 ## Current State
 
+## 2026-12-27: Auto-embedding search query field (issue #3)
+
+- `semanticSearch` and the `$rankFusion` semantic lane now send `query: { text }` to `$vectorSearch` in auto mode, not `queryString`. Manual `queryVector` mode is unchanged.
+- Pipeline shape is covered by `tests/services/search-autoembed-pipeline.test.ts`.
+- Not yet run: a real auto-embedding search on a cluster with a ready `assets_autoembed` index.
+
 ## 2026-04-06: Technology Leverage Research — External Registries, APIs, and Authoring Stack
 
 ### What Was Checked

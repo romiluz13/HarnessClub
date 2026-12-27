@@ -33,7 +33,7 @@ Generalize skills → assets to support 7 asset types. Migrate all UI components
 ## Embedding Strategy (ADR-010)
 - **autoEmbed (primary)**: `{ type: "autoEmbed", path: "searchText", model: "voyage-3-lite" }` in vectorSearch index
 - **searchText field**: Auto-populated on create/update: `Name: X\nDescription: Y\nTags: Z\nContent: ...`
-- **Query**: `$vectorSearch` with `query: "text string"` (not `queryVector`)
+- **Query**: `$vectorSearch` with `query: { text: "..." }` (not `queryVector`)
 - **Fallback (M0/local)**: Keep manual Voyage pipeline — runtime detection
 - **Model upgrade path**: Switch to `voyage-4-lite` when GA (just update index, re-embed automatically)
 

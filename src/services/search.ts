@@ -155,7 +155,7 @@ export async function semanticSearch(
         $vectorSearch: {
           index: indexName,
           path: "searchText",
-          queryString: query,
+          query: { text: query },
           numCandidates: limit * 10,
           limit,
           filter: vectorFilter,

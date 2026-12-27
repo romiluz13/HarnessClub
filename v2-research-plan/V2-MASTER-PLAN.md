@@ -96,7 +96,7 @@ P15 Polish, Chrome, Launch ◄── ALL
 - `src/types/asset.ts` — base `Asset` interface + discriminated unions
 - `src/services/asset-service.ts` — generalized CRUD (auto-populates `searchText` field on create/update)
 - Refactor embedding pipeline: autoEmbed detection + manual fallback (ADR-010)
-- Search service dual-mode: `query: "text"` for autoEmbed, `queryVector` for manual
+- Search service dual-mode: `query: { text }` for autoEmbed, `queryVector` for manual
 
 **8.6** Dashboard UI migration (skills → assets)
 - Rename components: `skill-card` → `asset-card` (with type badge/icon)

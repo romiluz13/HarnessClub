@@ -108,7 +108,7 @@
 **Symptom**: Originally thought auto-embeddings were Docker-only preview. Actually now in Public Preview (Jan 2026).
 **Root Cause**: MongoDB Automated Embedding (`autoEmbed` index type) requires M10+ on Atlas. NOT available on M0 free tier. Community Edition 8.2+ also supports it.
 **Fix**: ADR-010 — Use `autoEmbed` as primary strategy for M10+ production. Keep manual Voyage pipeline (`src/lib/voyage.ts`) as fallback for M0/local dev. Runtime detection determines which path to use.
-**Key Details**: Index type `autoEmbed` (NOT old `text` type which is deprecated). Query uses `query: "text"` instead of `queryVector: [numbers]`. Voyage API key configured in Atlas/mongot, NOT in app code. Supports `voyage-3-lite`, `voyage-4`, `voyage-4-lite`.
+**Key Details**: Index type `autoEmbed` (NOT old `text` type which is deprecated). Query uses `query: { text: "..." }` instead of `queryVector: [numbers]` (never `queryString`; a local 9.0.9 server ignored it and rejected the stage for having neither `query` nor `queryVector`). Voyage API key configured in Atlas/mongot, NOT in app code. Documented models (checked 2026-12-27): `voyage-4`, `voyage-4-large`, `voyage-4-lite`, `voyage-code-4`, `voyage-code-3`. `src/lib/setup-db.ts` still asks for `voyage-3.5-lite`; whether Atlas accepts it is untested.
 **Prevention**: Check tier requirements for ALL Atlas features. M0 is heavily constrained — always plan a fallback path.
 
 ### Skill files are symlinks — Research
