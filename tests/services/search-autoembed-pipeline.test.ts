@@ -2,7 +2,9 @@
  * Pipeline shape of the two $vectorSearch paths (ADR-010).
  *
  * Auto-embedding cannot run on a local cluster without a Voyage key, so these
- * tests record the pipeline handed to the driver instead of running it.
+ * tests record the pipeline handed to the driver instead of running it. That is
+ * a deliberate exception to the real-database rule in CONTRIBUTING.md; the
+ * manual cases use the same fake so both shapes are compared alike.
  * Expected stages follow the $vectorSearch reference: `query: { text }` for an
  * autoEmbed index, `queryVector` for a vector index, never both.
  * https://www.mongodb.com/docs/vector-search/query/aggregation-stages/vector-search-stage/
@@ -19,7 +21,7 @@ vi.mock("../../src/lib/voyage", () => ({
   generateEmbedding: vi.fn(async () => [0.1, 0.2, 0.3]),
 }));
 
-const teamId = new ObjectId("fff666eee555ddd444ccc333");
+const teamId = new ObjectId();
 
 function recordingDb(searchIndexNames: string[]) {
   const pipelines: Document[][] = [];
