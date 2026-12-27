@@ -1,5 +1,7 @@
 # AgentConfig
 
+> **Archived experiment.** This project is not maintained, and no fixes are planned. The text below describes what it was built to do.
+
 **Open-source AI agent configuration and harness management for teams.**
 
 Manage skills, rules, agents, plugins, and MCP configs across your entire organization. Import from GitHub, export to any AI coding tool, enforce security policies, and maintain governance — all from a single platform.
@@ -32,7 +34,7 @@ Manage skills, rules, agents, plugins, and MCP configs across your entire organi
 ### 2. Configure required environment variables
 
 ```bash
-cp .env.example .env.local
+cp .env.local.example .env.local
 ```
 
 Fill in:
@@ -124,7 +126,7 @@ npm run typecheck           # TypeScript check
 node scripts/wiring-audit.mjs  # Verify no dead services
 ```
 
-The default test suite is deterministic and contains no hidden skips. `npm run test:live` is a separate, explicit live-provider lane for Grove/OpenAI-compatible copilot validation.
+The default test suite does not pass completely: in December 2026, 469 tests passed, 16 failed and 94 were skipped. `npm run test:live` is a separate, explicit live-provider lane for Grove/OpenAI-compatible copilot validation.
 
 ## Contributing
 
